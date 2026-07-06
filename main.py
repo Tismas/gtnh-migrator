@@ -5,8 +5,8 @@ from utils import replace_in_file
 from pathlib import Path
 import shutil
 
-oldInstancePath = input("Enter the path to the old GTNH instance: ")
-newInstancePath = input("Enter the path to the new GTNH instance: ")
+oldInstancePath = input("Enter the path to the old GTNH directory: ")
+newInstancePath = input("Enter the path to the new GTNH directory: ")
 
 isWSL = "wsl" in platform.uname().release.lower()
 if isWSL:
@@ -15,22 +15,23 @@ if isWSL:
 
 def copyFiles():
   filesToCopy = [
-    ".minecraft/backups",
-    ".minecraft/config/shaders.properties",
-    ".minecraft/config/vendingmachine/favourites",
-    ".minecraft/journeymap",
-    ".minecraft/resourcepacks",
-    ".minecraft/saves",
-    ".minecraft/schematics",
-    ".minecraft/screenshots",
-    ".minecraft/shaderpacks",
-    ".minecraft/TCNodeTracker",
-    ".minecraft/visualprospecting",
-    ".minecraft/BotaniaVars.dat",
-    ".minecraft/localconfig.cfg",
-    ".minecraft/options.txt",
-    ".minecraft/optionsnf.txt",
-    ".minecraft/servers.dat",
+    "backups",
+    "config/shaders.properties",
+    "config/vendingmachine/favourites",
+    "journeymap",
+    "resourcepacks",
+    "saves",
+    "schematics",
+    "screenshots",
+    "shaderpacks",
+    "TCNodeTracker",
+    "visualprospecting",
+    "BotaniaVars.dat",
+    "localconfig.cfg",
+    "options.txt",
+    "optionsnf.txt",
+    "servers.dat",
+    "World"
   ]
 
   for file in filesToCopy:
@@ -49,13 +50,13 @@ def copyFiles():
 
 def updateConfigs():
   replace_in_file(
-    os.path.join(newInstancePath, ".minecraft/config/GregTech/Pollution.cfg"),
+    os.path.join(newInstancePath, "config/GregTech/Pollution.cfg"),
     [
       ('"Activate Pollution"=true', '"Activate Pollution"=false')
     ]
   )
   replace_in_file(
-    os.path.join(newInstancePath, ".minecraft/serverutilities/serverutilities.cfg"),
+    os.path.join(newInstancePath, "serverutilities/serverutilities.cfg"),
     [
       ('backup_timer=0.5', 'backup_timer=0.25'),
       ("backups_to_keep=12", "backups_to_keep=24"),
@@ -74,7 +75,7 @@ def updateConfigs():
   )
 
   replace_in_file(
-    os.path.join(newInstancePath, ".minecraft/serverutilities/server/ranks.txt"),
+    os.path.join(newInstancePath, "serverutilities/server/ranks.txt"),
     [
       ("claims.max_chunks: 100", "claims.max_chunks: 10000"),
       ("chunkloader.max_chunks: 50", "chunkloader.max_chunks: 5000"),
@@ -84,21 +85,21 @@ def updateConfigs():
   )
 
   replace_in_file(
-    os.path.join(newInstancePath, ".minecraft/config/AppliedEnergistics2/AppliedEnergistics2.cfg"),
+    os.path.join(newInstancePath, "config/AppliedEnergistics2/AppliedEnergistics2.cfg"),
     [
       ("UsageMultiplier=10.0", "UsageMultiplier=1.0")
     ]
   )
 
   replace_in_file(
-    os.path.join(newInstancePath, ".minecraft/config/adventurebackpack.cfg"),
+    os.path.join(newInstancePath, "config/adventurebackpack.cfg"),
     [
       ('"Enable Tools Cycling"=true', '"Enable Tools Cycling"=false')
     ]
   )
 
   replace_in_file(
-    os.path.join(newInstancePath, ".minecraft/config/StorageDrawers.cfg"),
+    os.path.join(newInstancePath, "config/StorageDrawers.cfg"),
     [
       ("maxDrawers=50", "maxDrawers=500"),
       ("range=4", "range=12")
