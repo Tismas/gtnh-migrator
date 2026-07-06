@@ -31,14 +31,15 @@ def copyFiles():
     "options.txt",
     "optionsnf.txt",
     "servers.dat",
-    "World"
+    "World",
+    "whitelist.json"
   ]
 
   for file in filesToCopy:
     inputPath = Path(oldInstancePath) / file
     outputPath = Path(newInstancePath) / file
     if not os.path.exists(inputPath):
-      print(f"Skipiing not existing file: {file}")
+      print(f"Skiping not existing file: {file}")
       continue
 
     outputPath.parent.mkdir(parents=True, exist_ok=True)
