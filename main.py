@@ -111,8 +111,8 @@ def updateConfigs():
      os.path.join(newInstancePath, "server.properties"),
      [
         ("pvp=true", "pvp=false"),
-        ("spawn-protection=16", "spawn-protection=0"),
-        ("view-distance=10", "view-distance=16"),
+        ("spawn-protection=1", "spawn-protection=0"),
+        ("view-distance=8", "view-distance=16"),
      ]
   )
 
