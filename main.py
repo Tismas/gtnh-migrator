@@ -107,5 +107,14 @@ def updateConfigs():
     ]
   )
 
+  replace_in_file(
+     os.path.join(newInstancePath, "server.properties"),
+     [
+        ("pvp=true", "pvp=false"),
+        ("spawn-protection=16", "spawn-protection=0"),
+        ("view-distance=10", "view-distance=16"),
+     ]
+  )
+
 copyFiles()
 updateConfigs()
