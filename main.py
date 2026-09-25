@@ -116,5 +116,12 @@ def updateConfigs():
      ]
   )
 
+  replace_in_file(
+     os.path.join(newInstancePath, "config/Thaumcraft.cfg"),
+     [
+        ("wuss_mode=false", "wuss_mode=true")
+     ]
+  )
+
 copyFiles()
 updateConfigs()
